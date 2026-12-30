@@ -40,6 +40,30 @@ class RiwayatControllerTest extends TestCase
             ->assertDontSee('Hapus');
     }
 
+    public function test_history_dates_are_displayed_in_indonesian_western_indonesia_time(): void
+    {
+        $user = User::factory()->create();
+
+        $this->travelTo('2026-12-30 13:31:00 UTC');
+
+        try {
+            $this->actingAs($user)
+                ->post(route('hitung.proses'), [
+                    'nama' => 'Pelanggan Bertanggal',
+                    'total_belanja' => 100000,
+                    'frekuensi' => 5,
+                ])
+                ->assertRedirect();
+
+            $response = $this->actingAs($user)->get(route('riwayat.index'));
+        } finally {
+            $this->travelBack();
+        }
+
+        $response->assertOk()
+            ->assertSee('30 Desember 2026, 20.31 WIB');
+    }
+
     public function test_regular_user_cannot_delete_shared_history(): void
     {
         $reader = User::factory()->create();
