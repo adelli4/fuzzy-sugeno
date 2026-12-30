@@ -1,39 +1,47 @@
 <?php
 
+use App\Http\Controllers\AturanController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\FuzzyController;
-use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\PelangganController;
-use App\Http\Controllers\PengaturanController;
+use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\HitungController;
+use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RiwayatController;
-use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/dashboard')->name('home');
+Route::redirect('/', '/hitung')->name('home');
 
 Route::middleware('guest')->group(function (): void {
-    Route::get('/login', [AuthController::class, 'create'])->name('login');
-    Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:login')->name('login.store');
+    Route::get('/masuk', [AuthController::class, 'create'])->name('login');
+    Route::post('/masuk', [AuthController::class, 'store'])
+        ->middleware('throttle:login')
+        ->name('login.store');
+
+    Route::get('/daftar', [PendaftaranController::class, 'create'])->name('daftar');
+    Route::post('/daftar', [PendaftaranController::class, 'store'])
+        ->middleware('throttle:daftar')
+        ->name('daftar.store');
+
+    Route::get('/auth/google', [GoogleController::class, 'redirect'])
+        ->middleware('throttle:oauth')
+        ->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])
+        ->middleware('throttle:oauth')
+        ->name('google.callback');
 });
 
+Route::post('/keluar', [AuthController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
 Route::middleware('auth')->group(function (): void {
-    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+    Route::get('/hitung', [HitungController::class, 'index'])->name('hitung.index');
+    Route::post('/hitung', [HitungController::class, 'store'])->name('hitung.proses');
+    Route::get('/hitung/{riwayat}', [HitungController::class, 'hasil'])->name('hitung.hasil');
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::post('/dashboard/hitung', [DashboardController::class, 'hitungSemua'])->name('dashboard.hitung');
-
-    Route::get('/impor', [PelangganController::class, 'formImpor'])->name('pelanggan.impor-form');
-    Route::post('/impor', [PelangganController::class, 'impor'])->name('pelanggan.impor');
-    Route::resource('pelanggan', PelangganController::class);
-
-    Route::resource('transaksi', TransaksiController::class)->only(['index', 'store']);
-    Route::get('/hitung-fuzzy', [FuzzyController::class, 'create'])->name('fuzzy.index');
-    Route::post('/hitung-fuzzy/preview', [FuzzyController::class, 'preview'])->name('fuzzy.preview');
-    Route::post('/hitung-fuzzy', [FuzzyController::class, 'store'])->name('fuzzy.calculate');
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
-    Route::get('/laporan/ekspor', [LaporanController::class, 'export'])->name('laporan.export');
-    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
-    Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
-    Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+    Route::delete('/riwayat/{riwayat}', [RiwayatController::class, 'destroy'])
+        ->can('delete', 'riwayat')
+        ->name('riwayat.destroy');
+
+    Route::get('/aturan', [AturanController::class, 'index'])->name('aturan.index');
 });

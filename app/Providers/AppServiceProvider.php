@@ -10,23 +10,25 @@ use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         RateLimiter::for('login', function (Request $request): Limit {
             $email = Str::lower((string) $request->input('email', ''));
 
             return Limit::perMinute(5)->by(Str::transliterate($email.'|'.$request->ip()));
+        });
+
+        RateLimiter::for('daftar', function (Request $request): Limit {
+            return Limit::perMinute(4)->by($request->ip());
+        });
+
+        RateLimiter::for('oauth', function (Request $request): Limit {
+            return Limit::perMinute(4)->by($request->ip());
         });
     }
 }

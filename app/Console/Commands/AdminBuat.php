@@ -15,7 +15,7 @@ class AdminBuat extends Command
     public function handle(): int
     {
         $name = $this->ask('Nama admin');
-        $email = $this->ask('Email admin');
+        $email = mb_strtolower(trim($this->ask('Email admin')));
 
         $validator = Validator::make(
             ['name' => $name, 'email' => $email],
@@ -44,11 +44,12 @@ class AdminBuat extends Command
             return self::FAILURE;
         }
 
-        User::create([
+        $user = User::create([
             'name' => $name,
             'email' => $email,
             'password' => $password,
         ]);
+        $user->forceFill(['is_admin' => true])->save();
 
         $this->components->info('Akun admin berhasil dibuat.');
 

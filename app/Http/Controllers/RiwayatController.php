@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Database\Query\Builder;
+use App\Models\RiwayatKeputusan;
+use App\Services\FuzzyService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -12,47 +13,49 @@ class RiwayatController extends Controller
 {
     public function index(Request $request): View
     {
-        $validated = $request->validate([
+        $filter = $request->validate([
             'cari' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', Rule::in([
-                'BELUM LAYAK PROMO',
-                'LAYAK MENDAPATKAN PROMO',
+                FuzzyService::STATUS_LAYAK,
+                FuzzyService::STATUS_BELUM_LAYAK,
             ])],
-            'dari' => ['nullable', 'date'],
-            'sampai' => ['nullable', 'date', 'after_or_equal:dari'],
         ]);
 
-        $data = DB::table('riwayat_keputusan as r')
-            ->join('pelanggan as p', 'p.id', '=', 'r.id_pelanggan')
-            ->when($validated['cari'] ?? null, function (Builder $query, string $cari): void {
-                $query->where('p.nama', 'like', "%$cari%");
+        $data = RiwayatKeputusan::query()
+            ->with('pelanggan:id,nama')
+            ->when($filter['cari'] ?? null, function ($query, string $cari): void {
+                $query->whereHas('pelanggan', function ($pelanggan) use ($cari): void {
+                    $pelanggan->where('nama', 'like', '%'.$cari.'%');
+                });
             })
-            ->when($validated['status'] ?? null, function (Builder $query, string $status): void {
-                $query->where('r.status_kelayakan', $status);
+            ->when($filter['status'] ?? null, function ($query, string $status): void {
+                $query->where('status_kelayakan', $status);
             })
-            ->when($validated['dari'] ?? null, function (Builder $query, string $tanggal): void {
-                $query->whereDate('r.tanggal', '>=', $tanggal);
-            })
-            ->when($validated['sampai'] ?? null, function (Builder $query, string $tanggal): void {
-                $query->whereDate('r.tanggal', '<=', $tanggal);
-            })
-            ->select(
-                'r.id',
-                'r.id_pelanggan',
-                'p.nama',
-                'r.periode',
-                'r.total_belanja_bulanan as total_belanja',
-                'r.frekuensi_bulanan as frekuensi',
-                'r.nilai_fuzzy',
-                'r.status_kelayakan',
-                'r.diskon',
-                'r.tanggal'
-            )
-            ->orderByDesc('r.tanggal')
-            ->orderByDesc('r.id')
-            ->paginate(25)
+            ->orderByDesc('tanggal')
+            ->orderByDesc('id')
+            ->paginate(10)
             ->withQueryString();
 
-        return view('riwayat.index', compact('data'));
+        return view('riwayat.index', [
+            'data' => $data,
+            'ringkasan' => [
+                'total' => RiwayatKeputusan::query()->count(),
+                'layak' => RiwayatKeputusan::query()
+                    ->where('status_kelayakan', FuzzyService::STATUS_LAYAK)
+                    ->count(),
+                'rata_diskon' => (float) (RiwayatKeputusan::query()->avg('diskon') ?? 0),
+            ],
+            'filter' => [
+                'cari' => $filter['cari'] ?? '',
+                'status' => $filter['status'] ?? '',
+            ],
+        ]);
+    }
+
+    public function destroy(RiwayatKeputusan $riwayat): RedirectResponse
+    {
+        $riwayat->delete();
+
+        return redirect()->route('riwayat.index')->with('pesan', 'Satu riwayat perhitungan dihapus.');
     }
 }

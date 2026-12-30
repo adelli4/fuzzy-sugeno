@@ -6,4 +6,212 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-ink: #22242b;
+    --color-canvas: #f5f6f8;
+    --color-line: #dfe1e6;
+    --color-accent: #842d45;
+    --color-accent-soft: #f6e9ed;
+    --color-promo: #f3c64e;
+}
+
+:root {
+    color-scheme: light;
+    scrollbar-color: #aa7b88 #f5f6f8;
+    scroll-behavior: smooth;
+    caret-color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+::selection {
+    color: #fff;
+    background: var(--color-accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+.page-title {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -0.055em;
+}
+
+.page-lead {
+    max-width: 54ch;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.mobile-tab-bar {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-menu-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 80vh;
+    max-height: min(80dvh, 38rem);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    transform: translateY(100%);
+}
+
+.mobile-menu-sheet[open] {
+    transform: translateY(var(--sheet-drag-offset, 0px));
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+    .mobile-menu-sheet[open] {
+        transform: translateY(100%);
+    }
+}
+
+.mobile-menu-sheet::backdrop {
+    background-color: rgb(34 36 43 / 35%);
+}
+
+.mobile-menu-sheet__surface {
+    max-height: min(80vh, 38rem);
+    max-height: min(80dvh, 38rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: 1rem 1rem 0 0;
+    background-color: #fff;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-menu-sheet__handle {
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+
+.mobile-menu-sheet.is-dragging,
+.mobile-menu-sheet.is-dragging[open] {
+    transition: none;
+}
+
+.mobile-menu-toggle[aria-expanded='true'] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+
+.footer-link {
+    position: relative;
+    text-decoration: none;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.15rem;
+    left: 0;
+    height: 1px;
+    background-color: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.footer-link:active {
+    color: var(--color-accent);
+    opacity: 0.7;
+}
+
+.footer-link:active::after {
+    transform: scaleX(0.4);
+}
+
+.footer-top-link {
+    transition:
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-top-link:active {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    transform: translateY(1px);
+}
+
+@media (hover: hover) {
+    .footer-link:hover {
+        color: var(--color-accent);
+    }
+
+    .footer-link:hover::after {
+        transform: scaleX(1);
+    }
+
+    .footer-top-link:hover {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent-soft);
+        color: var(--color-accent);
+    }
+}
+
+html.motion-ready [data-scroll-reveal] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+        opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.motion-ready [data-scroll-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html.motion-ready [data-scroll-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .mobile-menu-sheet[open] {
+        transform: none;
+        transition: none;
+    }
 }

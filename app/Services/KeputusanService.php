@@ -51,7 +51,7 @@ class KeputusanService
         ?string $periode = null
     ): array {
         $baris = $this->buatBaris($pelanggan, $aturan, $totalBelanjaBulanan, $frekuensiBulanan, $periode);
-        DB::table('riwayat_keputusan')->insert($baris);
+        $baris['id'] = DB::table('riwayat_keputusan')->insertGetId($baris);
 
         return $baris;
     }
