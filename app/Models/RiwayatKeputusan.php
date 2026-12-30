@@ -35,6 +35,18 @@ class RiwayatKeputusan extends Model
         ];
     }
 
+    public function formatTanggalLokal(): ?string
+    {
+        if ($this->tanggal === null) {
+            return null;
+        }
+
+        return $this->tanggal
+            ->timezone('Asia/Jakarta')
+            ->locale('id')
+            ->translatedFormat('d F Y, H.i').' WIB';
+    }
+
     public function pelanggan(): BelongsTo
     {
         return $this->belongsTo(Pelanggan::class, 'id_pelanggan');
