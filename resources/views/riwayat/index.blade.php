@@ -53,11 +53,12 @@
         @if ($data->isNotEmpty())
             <div class="divide-y divide-line md:hidden">
                 @foreach ($data as $keputusan)
+                    @php($tanggalLokal = $keputusan->formatTanggalLokal())
                     <article class="p-4">
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <h3 class="truncate text-base font-semibold tracking-[-0.02em]">{{ $keputusan->pelanggan?->nama ?? 'Pelanggan dihapus' }}</h3>
-                                <p class="mt-1 text-sm text-slate-600">{{ $keputusan->tanggal?->format('d/m/Y H:i') ?? '—' }} · {{ $keputusan->periode?->format('m/Y') ?? '—' }}</p>
+                                <p class="mt-1 text-sm text-slate-600">{{ $tanggalLokal ?? '—' }} · {{ $keputusan->periode?->format('m/Y') ?? '—' }}</p>
                             </div>
                             @if ($keputusan->status_kelayakan === 'LAYAK MENDAPATKAN PROMO')
                                 <span class="shrink-0 border border-emerald-300 bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-950">Layak</span>
@@ -114,8 +115,9 @@
                     </thead>
                     <tbody class="divide-y divide-line">
                         @foreach ($data as $keputusan)
+                        @php($tanggalLokal = $keputusan->formatTanggalLokal())
                         <tr class="align-middle">
-                            <td class="whitespace-nowrap px-5 py-4 text-slate-600">{{ $keputusan->tanggal?->format('d/m/Y H:i') ?? '—' }}</td>
+                            <td class="whitespace-nowrap px-5 py-4 text-slate-600">{{ $tanggalLokal ?? '—' }}</td>
                             <td class="px-5 py-4 font-medium text-slate-900">{{ $keputusan->pelanggan?->nama ?? 'Pelanggan dihapus' }}</td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-600">{{ $keputusan->periode?->format('m/Y') ?? '—' }}</td>
                             <td class="whitespace-nowrap px-5 py-4 text-right tabular-nums">Rp{{ number_format((float) $keputusan->total_belanja_bulanan, 0, ',', '.') }}</td>
