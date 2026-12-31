@@ -80,7 +80,7 @@
                     </button>
                 </div>
             </div>
-            <button type="submit" class="min-h-12 w-full rounded-lg bg-accent px-4 text-base font-semibold text-white hover:bg-ink">Daftar dan lanjutkan</button>
+            <button type="submit" data-loading class="min-h-12 w-full rounded-lg bg-accent px-4 text-base font-semibold text-white hover:bg-ink">Daftar dan lanjutkan</button>
         </form>
 
         @if ($googleTersedia)

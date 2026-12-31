@@ -9,7 +9,7 @@
         <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-700">Tinjau hasil rekomendasi diskon yang sudah tersimpan, termasuk kategori promo dan status kelayakan.</p>
     </div>
 
-    <section class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3" aria-label="Ringkasan keputusan">
+    <section data-scroll-reveal class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3" aria-label="Ringkasan keputusan">
         <div class="rounded-xl border border-line bg-white p-4 sm:p-5">
             <p class="text-sm text-slate-600">Total perhitungan</p>
             <p class="mt-1 tabular-nums text-3xl font-semibold tracking-[-0.05em]">{{ number_format((int) $ringkasan['total'], 0, ',', '.') }}</p>
@@ -24,7 +24,7 @@
         </div>
     </section>
 
-    <section class="overflow-hidden rounded-xl border border-line bg-white" aria-labelledby="daftar-heading">
+    <section data-scroll-reveal class="overflow-hidden rounded-xl border border-line bg-white" aria-labelledby="daftar-heading">
         <div class="border-b border-line p-5 sm:p-6">
             <h2 id="daftar-heading" class="text-xl font-semibold tracking-[-0.035em]">Daftar hasil</h2>
             <form method="get" action="{{ route('riwayat.index') }}" class="mt-4 grid gap-3 sm:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_auto]">
@@ -42,7 +42,7 @@
                     </select>
                 </div>
                 <div class="flex items-end gap-2">
-                    <button type="submit" class="min-h-11 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-ink">Terapkan</button>
+                    <button type="submit" data-loading class="min-h-11 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-ink">Terapkan</button>
                     @if ($filter['cari'] !== '' || $filter['status'] !== '')
                         <a href="{{ route('riwayat.index') }}" class="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</a>
                     @endif

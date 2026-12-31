@@ -4,12 +4,12 @@
 @section('page-heading', 'Metode & Aturan')
 
 @section('content')
-    <div class="mb-7 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-8">
+    <div data-scroll-reveal class="mb-7 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-8">
         <h1 class="text-[clamp(1.5rem,3.4vw,2.875rem)] font-semibold tracking-[-0.045em] lg:whitespace-nowrap">Metode dan Aturan Promo</h1>
         <p class="text-base leading-7 text-slate-700">Promo tidak ditentukan dari <strong class="font-semibold text-ink">total belanja</strong> saja. <strong class="font-semibold text-ink">Jumlah transaksi bulanan</strong> juga diperhitungkan. PromoPas mengolah kedua data tersebut dengan metode <strong class="font-semibold text-accent">Fuzzy Sugeno orde nol</strong> untuk menghasilkan rekomendasi diskon.</p>
     </div>
 
-    <section class="overflow-hidden rounded-xl border border-ink bg-ink text-white" aria-labelledby="alur-heading">
+    <section data-scroll-reveal class="overflow-hidden rounded-xl border border-ink bg-ink text-white" aria-labelledby="alur-heading">
         <div class="border-b border-white/15 px-5 py-5 sm:px-7">
             <h2 id="alur-heading" class="text-xl font-semibold tracking-[-0.03em] sm:text-2xl">Bagaimana sistem memberi rekomendasi?</h2>
         </div>
@@ -38,7 +38,7 @@
         </ol>
     </section>
 
-    <section class="mt-6 rounded-xl border border-line bg-white p-5 sm:p-7" aria-labelledby="parameter-heading">
+    <section data-scroll-reveal class="mt-6 rounded-xl border border-line bg-white p-5 sm:p-7" aria-labelledby="parameter-heading">
         <div class="max-w-none">
             <h2 id="parameter-heading" class="text-2xl font-semibold tracking-[-0.045em]">Apa arti angka-angka ini?</h2>
             <p class="mt-1 text-sm leading-6 text-slate-600">Kalau total belanja berada di antara Rp{{ number_format((float) $pengaturan->belanja_min, 0, ',', '.') }} dan Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, sistem mempertimbangkan Sedikit dan Sedang sekaligus. Makin dekat ke Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, penilaiannya makin mengarah ke Sedang. Transaksi juga begitu: dari Jarang ke Cukup, lalu Sering.</p>
@@ -86,7 +86,7 @@
         <p class="mt-4 border-t border-line pt-3 text-sm leading-6 text-slate-700">Ambang kelayakan promo: rekomendasi diskon minimal <strong>{{ number_format(\App\Services\FuzzyService::AMBANG_DISKON, 0, ',', '.') }}%</strong>.</p>
     </section>
 
-    <section class="mt-6 rounded-xl border border-line bg-white p-5 sm:p-7" aria-labelledby="aturan-heading">
+    <section data-scroll-reveal class="mt-6 rounded-xl border border-line bg-white p-5 sm:p-7" aria-labelledby="aturan-heading">
         <div class="max-w-3xl">
             <h2 id="aturan-heading" class="text-2xl font-semibold tracking-[-0.045em]">Nilai diskon untuk setiap kombinasi</h2>
             <p class="mt-1 text-sm leading-6 text-slate-600">Cari kelompok belanja pada baris dan kelompok transaksi pada kolom. Angka di perpotongannya adalah diskon untuk kombinasi tersebut.</p>
