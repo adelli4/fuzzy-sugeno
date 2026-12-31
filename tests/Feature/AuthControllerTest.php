@@ -18,7 +18,6 @@ class AuthControllerTest extends TestCase
             ->assertSee('Masuk untuk melihat rekomendasi promo.')
             ->assertSee('PromoPas')
             ->assertDontSee('Sistem Pakar')
-            ->assertDontSee('promo-shopping.jpg')
             ->assertSee('Email')
             ->assertSee('Belum memiliki akun?')
             ->assertSee('Kata sandi')

@@ -9,9 +9,9 @@
 </head>
 <body class="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
 <main class="mx-auto flex w-full max-w-xl flex-1 items-center px-4 py-8 sm:px-6">
-    <section class="w-full rounded-2xl border border-line bg-white p-6 sm:p-9 lg:p-10" aria-labelledby="login-heading">
+    <section class="surface-card w-full p-6 sm:p-9 lg:p-10" aria-labelledby="login-heading">
         <a href="{{ route('login') }}" class="mb-8 inline-flex items-center gap-3" aria-label="PromoPas">
-            <span class="grid h-10 w-10 place-items-center rounded-lg bg-promo text-ink" aria-hidden="true">
+            <span class="grid h-10 w-10 place-items-center border-2 border-ink bg-accent text-white" aria-hidden="true">
                 <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m7 17 10-10M8 8h.01M16 16h.01"/>
                     <circle cx="8" cy="8" r="2"/>
@@ -24,7 +24,7 @@
             </span>
         </a>
 
-        <h1 id="login-heading" class="max-w-[16ch] text-4xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-5xl">Masuk untuk melihat rekomendasi promo.</h1>
+        <h1 id="login-heading" class="max-w-[16ch] text-4xl font-black leading-[1] tracking-[-0.05em] sm:text-5xl">Masuk untuk melihat rekomendasi promo.</h1>
         <p class="mt-3 max-w-lg text-base leading-7 text-slate-700">Masukkan email dan kata sandi untuk melanjutkan.</p>
 
         @if ($errors->any())
@@ -55,12 +55,12 @@
                     </button>
                 </div>
             </div>
-            <button type="submit" data-loading class="min-h-12 w-full rounded-lg bg-accent px-4 text-base font-semibold text-white hover:bg-ink">Masuk dan lanjutkan</button>
+            <button type="submit" data-loading class="neo-button min-h-12 w-full border-[3px] border-ink bg-accent px-4 text-base font-black text-white">Masuk dan lanjutkan</button>
         </form>
 
         @if ($googleTersedia)
             <div class="my-5 flex items-center gap-3 text-xs text-slate-500"><span class="h-px flex-1 bg-slate-200"></span>atau<span class="h-px flex-1 bg-slate-200"></span></div>
-            <a href="{{ route('google.redirect') }}" class="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-slate-300 px-4 text-base font-medium text-slate-700 hover:border-ink">Lanjutkan dengan Google</a>
+            <a href="{{ route('google.redirect') }}" class="neo-button inline-flex min-h-12 w-full items-center justify-center border-[3px] border-ink bg-white px-4 text-base font-black text-ink">Lanjutkan dengan Google</a>
         @endif
 
         <p class="mt-6 border-t border-line pt-5 text-center text-sm text-slate-700">

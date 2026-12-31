@@ -4,39 +4,37 @@
 @section('page-heading', 'Periksa Promo')
 
 @section('content')
-    <section class="mb-8 grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]" aria-labelledby="page-heading">
-        <div class="flex flex-col justify-between gap-7 p-6 sm:p-9 lg:p-11">
-            <div class="max-w-2xl">
-                <h1 id="page-heading" class="max-w-[18ch] text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-6xl">Bingung Menentukan <span class="text-accent">Promo</span> untuk Pelanggan?</h1>
-                <p class="mt-5 max-w-lg text-base leading-7 text-slate-600">Untuk toko online, masukkan total belanja dan frekuensi transaksi bulanan. Sistem Fuzzy Sugeno membantu menilai kelayakan promo, sementara nominal diskon tiap kategori Anda tentukan sendiri.</p>
-            </div>
-            <a href="#form-cek" class="inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-ink">
-                Periksa Promo
-                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.75 12h14.5m-6-6 6 6-6 6"/>
-                </svg>
-            </a>
+    <div class="hero-panel mb-7 grid gap-14 border-[3px] border-ink bg-promo p-6 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:p-7" style="box-shadow: 8px 8px 0 #171717;">
+        <div class="flex min-w-0 max-w-[48rem] flex-col justify-center py-1">
+            <h1 id="page-heading" class="hero-panel__title font-black text-ink">
+                <span class="hero-title-line block">Bingung Menentukan</span>
+                <span class="hero-title-line block"><span class="promo-highlight bg-accent text-white">Promo</span> untuk Pelanggan?</span>
+            </h1>
+            <p class="hero-panel__copy mt-5 text-sm font-semibold text-ink sm:text-base">Untuk toko online, masukkan total belanja dan frekuensi transaksi bulanan. Sistem Fuzzy Sugeno membantu menilai kelayakan promo, sementara nominal diskon tiap kategori Anda tentukan sendiri.</p>
         </div>
-        <div class="grid min-h-36 grid-rows-[minmax(0,1fr)_auto] bg-canvas md:min-h-[380px]">
-            <figure class="relative min-h-44 overflow-hidden sm:min-h-56 md:min-h-0">
-                <img src="{{ asset('images/promo-illustration.svg') }}"
-                     alt="Ilustrasi tas belanja dan struk dengan tanda diskon"
-                     width="720"
-                     height="480"
-                     fetchpriority="high"
-                     class="absolute inset-0 h-full w-full object-cover">
-            </figure>
-            <div class="border-t border-ink/10 bg-promo px-4 py-3 sm:px-7 sm:py-4">
-                <div class="flex min-w-0 items-center justify-between gap-4">
-                    <div class="min-w-0">
-                        <p class="text-sm font-semibold leading-5 text-ink sm:text-base">Diskon Maksimum</p>
-                        <p class="mt-0.5 text-xs leading-4 text-ink/75 sm:text-sm sm:leading-5">Nilai tertinggi yang dapat direkomendasikan</p>
-                    </div>
-                    <strong class="shrink-0 tabular-nums text-3xl font-bold leading-none tracking-[-0.06em] text-ink sm:text-4xl">{{ number_format((int) $pengaturan->diskon_z3) }}%</strong>
+        <div class="hero-panel__discount flex flex-col justify-between border-[3px] border-ink bg-white p-5">
+            <div>
+                <p class="text-sm font-black uppercase">Diskon Maksimum</p>
+                <strong class="mt-4 block text-5xl font-black tabular-nums tracking-[-0.08em]">{{ number_format((int) $pengaturan->diskon_z3) }}%</strong>
+            </div>
+            <dl class="mt-5 border-t-[3px] border-ink text-xs font-semibold">
+                <div class="flex items-center justify-between gap-3 border-b-2 border-ink py-2">
+                    <dt class="text-slate-600">Digunakan untuk</dt>
+                    <dd class="text-right font-black">Menilai promo pelanggan</dd>
                 </div>
-            </div>
+                <div class="grid grid-cols-2 divide-x-2 divide-ink pt-3">
+                    <div class="pr-3">
+                        <dt class="text-[11px] text-slate-600">Ambang layak</dt>
+                        <dd class="mt-1 text-xl font-black tabular-nums">{{ number_format(\App\Services\FuzzyService::AMBANG_DISKON, 0, ',', '.') }}%</dd>
+                    </div>
+                    <div class="pl-3">
+                        <dt class="text-[11px] text-slate-600">Kategori tertinggi</dt>
+                        <dd class="mt-1 text-sm font-black">Diskon VIP</dd>
+                    </div>
+                </div>
+            </dl>
         </div>
-    </section>
+    </div>
 
     @if ($errors->any())
         <div class="mb-6 max-w-3xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-950" role="alert">
@@ -50,7 +48,7 @@
     @endif
 
     <div class="grid items-stretch gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.75fr)]">
-        <section id="form-cek" class="scroll-mt-24 rounded-2xl border border-line bg-white p-5 sm:p-8" aria-labelledby="form-heading">
+        <section id="form-cek" class="surface-card scroll-mt-24 p-5 sm:p-8" aria-labelledby="form-heading">
             <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
                 <div class="min-w-0">
                     <h2 id="form-heading" class="text-2xl font-semibold tracking-[-0.04em]">Periksa Rekomendasi Promo</h2>
@@ -102,7 +100,7 @@
                 </div>
 
                 <div class="border-t border-line pt-6">
-                    <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-ink sm:w-auto">
+                    <button type="submit" class="neo-button inline-flex min-h-12 w-full items-center justify-center gap-2 border-[3px] border-ink bg-accent px-6 text-base font-black text-white sm:w-auto">
                         Tampilkan hasil rekomendasi
                         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.75 12h14.5m-6-6 6 6-6 6"/>
@@ -133,7 +131,7 @@
         </section>
 
         <aside aria-labelledby="tiers-heading">
-            <section class="flex h-full flex-col rounded-2xl bg-accent p-5 text-white sm:p-8" aria-labelledby="tiers-heading">
+            <section class="surface-card--accent flex h-full flex-col p-5 sm:p-8" aria-labelledby="tiers-heading">
                 <h2 id="tiers-heading" class="text-2xl font-semibold tracking-[-0.04em]">Tingkat Promo</h2>
                 <p class="mt-1 text-sm leading-5 text-white/75">Kategori mengikuti nilai diskon yang paling dekat dengan hasil perhitungan.</p>
                 <dl class="mt-4 divide-y divide-white/20 border-y border-white/20">

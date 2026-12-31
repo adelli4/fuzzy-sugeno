@@ -5,16 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#842d45">
     <title>@yield('title', 'PromoPas')</title>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body id="page-top" class="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
-<a href="#main-content" class="sr-only fixed left-4 top-4 z-50 rounded-md bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only">Lewati ke konten utama</a>
-<header class="sticky top-0 z-20 border-b border-white/10 bg-ink text-white">
+<body id="page-top" class="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased selection:bg-accent selection:text-white">
+<a href="#main-content" class="sr-only fixed left-4 top-4 z-50 rounded-md bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:ring-2 focus:ring-accent focus:ring-offset-2">Lewati ke konten utama</a>
+<header class="sticky top-0 z-20 border-y-[3px] border-ink bg-promo text-ink">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex min-h-[3.75rem] items-center justify-between gap-3 md:min-h-[4.5rem] md:gap-4">
-            <a href="{{ route('hitung.index') }}" class="flex min-w-0 max-w-[calc(100vw-5.5rem)] shrink items-center gap-3" aria-label="PromoPas, beranda">
-                <span class="grid h-10 w-10 place-items-center rounded-lg bg-promo text-ink md:h-11 md:w-11" aria-hidden="true">
+            <a href="{{ route('hitung.index') }}" class="group flex min-w-0 max-w-[calc(100vw-5.5rem)] shrink items-center gap-3" aria-label="PromoPas, beranda">
+                <span class="grid h-10 w-10 place-items-center border-2 border-ink bg-accent text-white md:h-11 md:w-11" aria-hidden="true">
                     <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m7 17 10-10M8 8h.01M16 16h.01"/>
                         <circle cx="8" cy="8" r="2"/>
@@ -22,8 +24,8 @@
                     </svg>
                 </span>
                 <span class="min-w-0">
-                    <strong class="block truncate text-lg font-bold leading-tight tracking-[-0.04em]">PromoPas</strong>
-                    <small class="block text-xs leading-tight text-white/70">Rekomendasi promo pelanggan</small>
+                    <strong class="block truncate text-lg font-black leading-tight tracking-[-0.04em]">PromoPas</strong>
+                    <small class="block text-xs font-semibold leading-tight text-ink/70">Rekomendasi promo pelanggan</small>
                 </span>
             </a>
 
@@ -31,8 +33,8 @@
                 <a href="{{ route('hitung.index') }}"
                    @class([
                        'inline-flex min-h-11 items-center border-b-2 px-4 text-sm font-semibold',
-                       'border-promo text-white' => request()->routeIs('hitung.*'),
-                       'border-transparent text-white/70 hover:text-white' => ! request()->routeIs('hitung.*'),
+                       'border-ink text-ink' => request()->routeIs('hitung.*'),
+                       'border-transparent text-ink/70 hover:border-ink hover:text-ink' => ! request()->routeIs('hitung.*'),
                    ])
                    @if (request()->routeIs('hitung.*')) aria-current="page" @endif>
                     Periksa Promo
@@ -40,8 +42,8 @@
                 <a href="{{ route('riwayat.index') }}"
                    @class([
                        'inline-flex min-h-11 items-center border-b-2 px-4 text-sm font-semibold',
-                       'border-promo text-white' => request()->routeIs('riwayat.*'),
-                       'border-transparent text-white/70 hover:text-white' => ! request()->routeIs('riwayat.*'),
+                       'border-ink text-ink' => request()->routeIs('riwayat.*'),
+                       'border-transparent text-ink/70 hover:border-ink hover:text-ink' => ! request()->routeIs('riwayat.*'),
                    ])
                    @if (request()->routeIs('riwayat.*')) aria-current="page" @endif>
                     Riwayat
@@ -49,8 +51,8 @@
                 <a href="{{ route('aturan.index') }}"
                    @class([
                        'inline-flex min-h-11 items-center border-b-2 px-4 text-sm font-semibold',
-                       'border-promo text-white' => request()->routeIs('aturan.*'),
-                       'border-transparent text-white/70 hover:text-white' => ! request()->routeIs('aturan.*'),
+                       'border-ink text-ink' => request()->routeIs('aturan.*'),
+                       'border-transparent text-ink/70 hover:border-ink hover:text-ink' => ! request()->routeIs('aturan.*'),
                    ])
                    @if (request()->routeIs('aturan.*')) aria-current="page" @endif>
                     Metode & Aturan
@@ -58,13 +60,13 @@
             </nav>
 
             <div class="hidden items-center gap-4 md:flex">
-                <div class="flex min-w-0 items-center gap-2.5">
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-promo text-sm font-bold text-ink" aria-hidden="true">{{ auth()->user()->inisial() }}</span>
-                    <span class="max-w-36 truncate text-sm font-medium text-white/85">{{ auth()->user()->name }}</span>
-                </div>
+                <a href="{{ route('akun.edit') }}" class="flex min-w-0 items-center gap-2.5 border-2 border-ink bg-white px-2 py-1.5 text-ink" aria-label="Pengaturan akun">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center border-2 border-ink bg-promo text-sm font-black text-ink" aria-hidden="true">{{ auth()->user()->inisial() }}</span>
+                    <span class="max-w-36 truncate text-sm font-black">{{ auth()->user()->name }}</span>
+                </a>
                 <form method="post" action="{{ route('logout') }}">
                     @csrf
-                    <button class="inline-flex min-h-10 items-center rounded-md border border-white/25 px-3 text-sm font-semibold text-white hover:bg-white/10" type="submit">Keluar</button>
+                    <button class="inline-flex min-h-10 items-center border-2 border-ink bg-white px-3 text-sm font-black text-ink" type="submit">Keluar</button>
                 </form>
             </div>
 
@@ -72,7 +74,7 @@
     </div>
 </header>
 
-<main id="main-content" class="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-6 sm:px-6 sm:pt-8 md:px-8 md:pb-10 md:pt-10">
+<main id="main-content" class="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-6 sm:px-6 sm:pt-7 md:px-8 md:pb-10 md:pt-8">
     @if (session('pesan'))
         <div class="mb-6 border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-950" role="status">{{ session('pesan') }}</div>
     @endif
@@ -102,9 +104,19 @@
                 </svg>
             </button>
         </div>
-        <form method="post" action="{{ route('logout') }}" class="mt-5 border-t border-line pt-4">
+        <a href="{{ route('akun.edit') }}"
+           @class([
+               'mt-4 flex min-h-12 items-center justify-between border-[3px] border-ink px-4 text-sm font-black',
+               'bg-promo text-ink' => request()->routeIs('akun.*'),
+               'bg-white text-ink' => ! request()->routeIs('akun.*'),
+           ])
+           @if (request()->routeIs('akun.*')) aria-current="page" @endif>
+            Pengaturan akun
+            <span aria-hidden="true">→</span>
+        </a>
+        <form method="post" action="{{ route('logout') }}" class="mt-5 border-t-[3px] border-ink pt-4">
             @csrf
-            <button class="min-h-12 w-full border border-line px-4 text-left text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent" type="submit">Keluar dari akun</button>
+            <button class="min-h-12 w-full border-[3px] border-ink bg-white px-4 text-left text-sm font-black text-ink" type="submit">Keluar dari akun</button>
         </form>
     </div>
 </dialog>

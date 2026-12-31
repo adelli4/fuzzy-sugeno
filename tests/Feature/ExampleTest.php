@@ -9,9 +9,9 @@ class ExampleTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    public function test_guest_is_redirected_to_login_from_dashboard(): void
+    public function test_guest_is_redirected_to_login_from_main_page(): void
     {
-        $this->get(route('dashboard'))
+        $this->get(route('hitung.index'))
             ->assertRedirect(route('login'));
     }
 }

@@ -4,29 +4,29 @@
 @section('page-heading', 'Riwayat Keputusan')
 
 @section('content')
-    <div class="mb-6">
-        <h1 class="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">Riwayat Keputusan</h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-700">Tinjau hasil rekomendasi diskon yang sudah tersimpan, termasuk kategori promo dan status kelayakan.</p>
+    <div class="mb-7 border-[3px] border-ink bg-promo p-5 md:p-7" style="box-shadow: 8px 8px 0 #171717;">
+        <h1 class="text-3xl font-black tracking-[-0.055em] sm:text-5xl">Riwayat Keputusan</h1>
+        <p class="mt-3 max-w-3xl text-sm font-semibold leading-6 text-ink sm:text-base">Tinjau hasil rekomendasi diskon yang tersimpan, beserta kategori promo dan status kelayakan.</p>
     </div>
 
     <section data-scroll-reveal class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3" aria-label="Ringkasan keputusan">
-        <div class="rounded-xl border border-line bg-white p-4 sm:p-5">
-            <p class="text-sm text-slate-600">Total perhitungan</p>
-            <p class="mt-1 tabular-nums text-3xl font-semibold tracking-[-0.05em]">{{ number_format((int) $ringkasan['total'], 0, ',', '.') }}</p>
+        <div class="border-[3px] border-ink bg-white p-4 sm:p-5" style="box-shadow: 5px 5px 0 #171717;">
+            <p class="text-xs font-black uppercase text-slate-600">Total perhitungan</p>
+            <p class="mt-2 tabular-nums text-4xl font-black tracking-[-0.06em]">{{ number_format((int) $ringkasan['total'], 0, ',', '.') }}</p>
         </div>
-        <div class="rounded-xl border border-line bg-white p-4 sm:p-5">
-            <p class="text-sm text-slate-600">Hasil layak</p>
-            <p class="mt-1 tabular-nums text-3xl font-semibold tracking-[-0.05em]">{{ number_format((int) $ringkasan['layak'], 0, ',', '.') }}</p>
+        <div class="border-[3px] border-ink bg-accent-soft p-4 sm:p-5" style="box-shadow: 5px 5px 0 #171717;">
+            <p class="text-xs font-black uppercase text-slate-700">Hasil layak</p>
+            <p class="mt-2 tabular-nums text-4xl font-black tracking-[-0.06em]">{{ number_format((int) $ringkasan['layak'], 0, ',', '.') }}</p>
         </div>
-        <div class="col-span-2 rounded-xl border border-line bg-white p-4 sm:p-5 md:col-span-1">
-            <p class="text-sm text-slate-600">Rata-rata rekomendasi diskon</p>
-            <p class="mt-1 tabular-nums text-3xl font-semibold tracking-[-0.05em]">{{ number_format((float) $ringkasan['rata_diskon'], 2, ',', '.') }}%</p>
+        <div class="col-span-2 border-[3px] border-ink bg-accent p-4 text-white sm:p-5 md:col-span-1" style="box-shadow: 5px 5px 0 #171717;">
+            <p class="text-xs font-black uppercase text-white/80">Rata-rata rekomendasi</p>
+            <p class="mt-2 tabular-nums text-4xl font-black tracking-[-0.06em]">{{ number_format((float) $ringkasan['rata_diskon'], 2, ',', '.') }}%</p>
         </div>
     </section>
 
-    <section data-scroll-reveal class="overflow-hidden rounded-xl border border-line bg-white" aria-labelledby="daftar-heading">
-        <div class="border-b border-line p-5 sm:p-6">
-            <h2 id="daftar-heading" class="text-xl font-semibold tracking-[-0.035em]">Daftar hasil</h2>
+    <section data-scroll-reveal class="surface-card overflow-hidden" aria-labelledby="daftar-heading">
+        <div class="border-b-[3px] border-ink bg-accent-soft p-5 sm:p-6">
+            <h2 id="daftar-heading" class="text-2xl font-black tracking-[-0.035em]">Daftar hasil</h2>
             <form method="get" action="{{ route('riwayat.index') }}" class="mt-4 grid gap-3 sm:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_auto]">
                 <div>
                     <label for="cari" class="mb-1 block text-xs font-medium text-slate-700">Nama pelanggan</label>
@@ -42,7 +42,7 @@
                     </select>
                 </div>
                 <div class="flex items-end gap-2">
-                    <button type="submit" data-loading class="min-h-11 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-ink">Terapkan</button>
+                    <button type="submit" data-loading class="neo-button min-h-11 border-[3px] border-ink bg-accent px-4 text-sm font-black text-white">Terapkan</button>
                     @if ($filter['cari'] !== '' || $filter['status'] !== '')
                         <a href="{{ route('riwayat.index') }}" class="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</a>
                     @endif

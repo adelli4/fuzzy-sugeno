@@ -1,7 +1,0 @@
-vendor
-node_modules
-.env
-.git
-public/build
-public/hot
-storage/logs/*.log

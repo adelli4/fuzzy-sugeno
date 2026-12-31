@@ -4,33 +4,33 @@
 @section('page-heading', 'Metode & Aturan')
 
 @section('content')
-    <div data-scroll-reveal class="mb-7 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-8">
-        <h1 class="text-[clamp(1.5rem,3.4vw,2.875rem)] font-semibold tracking-[-0.045em] lg:whitespace-nowrap">Metode dan Aturan Promo</h1>
-        <p class="text-base leading-7 text-slate-700">Promo tidak ditentukan dari <strong class="font-semibold text-ink">total belanja</strong> saja. <strong class="font-semibold text-ink">Jumlah transaksi bulanan</strong> juga diperhitungkan. PromoPas mengolah kedua data tersebut dengan metode <strong class="font-semibold text-accent">Fuzzy Sugeno orde nol</strong> untuk menghasilkan rekomendasi diskon.</p>
+    <div data-scroll-reveal class="mb-7 grid gap-5 border-[3px] border-ink bg-promo p-5 md:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-center" style="box-shadow: 8px 8px 0 #171717;">
+        <h1 class="text-4xl font-black tracking-[-0.055em] sm:text-5xl">Metode dan Aturan Promo</h1>
+        <p class="border-l-[3px] border-ink pl-4 text-sm font-semibold leading-7 text-ink sm:text-base">Promo tidak ditentukan dari <strong>total belanja</strong> saja. <strong>Jumlah transaksi bulanan</strong> juga diperhitungkan. PromoPas memakai <strong>Fuzzy Sugeno orde nol</strong> untuk menghasilkan rekomendasi diskon.</p>
     </div>
 
-    <section data-scroll-reveal class="overflow-hidden rounded-xl border border-ink bg-ink text-white" aria-labelledby="alur-heading">
+    <section data-scroll-reveal class="surface-card--accent overflow-hidden" aria-labelledby="alur-heading">
         <div class="border-b border-white/15 px-5 py-5 sm:px-7">
             <h2 id="alur-heading" class="text-xl font-semibold tracking-[-0.03em] sm:text-2xl">Bagaimana sistem memberi rekomendasi?</h2>
         </div>
         <ol class="grid divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <li class="p-5 sm:p-6">
                 <div class="flex items-center gap-3">
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-promo text-sm font-bold text-ink" aria-hidden="true">1</span>
+                    <span class="grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-promo text-sm font-black text-ink" aria-hidden="true">1</span>
                     <h3 class="font-semibold">Isi data pelanggan</h3>
                 </div>
                 <p class="mt-3 text-sm leading-6 text-white/75">Masukkan total belanja dan jumlah transaksi pelanggan selama satu bulan.</p>
             </li>
             <li class="p-5 sm:p-6">
                 <div class="flex items-center gap-3">
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-promo text-sm font-bold text-ink" aria-hidden="true">2</span>
+                    <span class="grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-promo text-sm font-black text-ink" aria-hidden="true">2</span>
                     <h3 class="font-semibold">Sistem mencocokkan data</h3>
                 </div>
                 <p class="mt-3 text-sm leading-6 text-white/75">Total belanja dan jumlah transaksi dibandingkan dengan aturan promo yang sudah ditetapkan.</p>
             </li>
             <li class="p-5 sm:p-6">
                 <div class="flex items-center gap-3">
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-promo text-sm font-bold text-ink" aria-hidden="true">3</span>
+                    <span class="grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-promo text-sm font-black text-ink" aria-hidden="true">3</span>
                     <h3 class="font-semibold">Lihat rekomendasinya</h3>
                 </div>
                 <p class="mt-3 text-sm leading-6 text-white/75">Skor {{ number_format(\App\Services\FuzzyService::AMBANG_DISKON, 0, ',', '.') }}% atau lebih berarti pelanggan layak mendapat promo. Hasil ini bukan potongan otomatis saat pembayaran.</p>
@@ -38,7 +38,7 @@
         </ol>
     </section>
 
-    <section data-scroll-reveal class="mt-6 rounded-xl border border-line bg-white p-5 sm:p-7" aria-labelledby="parameter-heading">
+    <section data-scroll-reveal class="surface-card mt-6 p-5 sm:p-7" aria-labelledby="parameter-heading">
         <div class="max-w-none">
             <h2 id="parameter-heading" class="text-2xl font-semibold tracking-[-0.045em]">Apa arti angka-angka ini?</h2>
             <p class="mt-1 text-sm leading-6 text-slate-600">Kalau total belanja berada di antara Rp{{ number_format((float) $pengaturan->belanja_min, 0, ',', '.') }} dan Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, sistem mempertimbangkan Sedikit dan Sedang sekaligus. Makin dekat ke Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, penilaiannya makin mengarah ke Sedang. Transaksi juga begitu: dari Jarang ke Cukup, lalu Sering.</p>
@@ -86,12 +86,27 @@
         <p class="mt-4 border-t border-line pt-3 text-sm leading-6 text-slate-700">Ambang kelayakan promo: rekomendasi diskon minimal <strong>{{ number_format(\App\Services\FuzzyService::AMBANG_DISKON, 0, ',', '.') }}%</strong>.</p>
     </section>
 
-    <section data-scroll-reveal class="mt-6 rounded-xl border border-line bg-white p-5 sm:p-7" aria-labelledby="aturan-heading">
+    <section data-scroll-reveal class="surface-card mt-6 p-5 sm:p-7" aria-labelledby="aturan-heading">
         <div class="max-w-3xl">
             <h2 id="aturan-heading" class="text-2xl font-semibold tracking-[-0.045em]">Nilai diskon untuk setiap kombinasi</h2>
             <p class="mt-1 text-sm leading-6 text-slate-600">Cari kelompok belanja pada baris dan kelompok transaksi pada kolom. Angka di perpotongannya adalah diskon untuk kombinasi tersebut.</p>
         </div>
-        <div class="mt-5 overflow-x-auto border-y border-line">
+        <div class="mt-5 grid gap-3 sm:hidden">
+            @foreach (['sedikit' => 'Sedikit', 'sedang' => 'Sedang', 'banyak' => 'Banyak'] as $tingkatBelanja => $labelBelanja)
+                <section class="border border-line p-4" aria-label="Diskon untuk belanja {{ strtolower($labelBelanja) }}">
+                    <h3 class="font-semibold">{{ $labelBelanja }}</h3>
+                    <dl class="mt-3 divide-y divide-line border-y border-line">
+                        @foreach (['jarang', 'cukup', 'sering'] as $tingkatFrekuensi)
+                            <div class="flex items-center justify-between gap-3 py-2">
+                                <dt class="text-sm text-slate-600">{{ ucfirst($tingkatFrekuensi) }}</dt>
+                                <dd class="text-base font-semibold tabular-nums">{{ number_format((float) ($matriks[$tingkatBelanja][$tingkatFrekuensi] ?? 0), 0, ',', '.') }}%</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </section>
+            @endforeach
+        </div>
+        <div class="mt-5 hidden overflow-x-auto border-y border-line sm:block">
             <table class="w-full min-w-[34rem] text-left text-sm">
                 <caption class="sr-only">Rekomendasi diskon berdasarkan tingkat belanja dan frekuensi transaksi</caption>
                 <thead class="bg-ink text-sm font-semibold text-white">
@@ -115,7 +130,7 @@
             </table>
         </div>
         <details class="mt-5 border-y border-line">
-            <summary class="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-slate-800">Bagaimana hasil akhir dan kategori promo ditentukan?</summary>
+            <summary class="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-slate-800">Bagaimana rekomendasi dihitung?</summary>
             <div class="border-t border-line py-4">
                 <p class="text-sm leading-6 text-slate-600">Pada metode Fuzzy Sugeno orde nol, setiap aturan memiliki nilai diskon tetap (z). Derajat keanggotaan (μ) untuk belanja dan frekuensi transaksi diambil dari kurva di atas, dengan rentang 0 sampai 1. Kekuatan aturan (α) adalah nilai terkecil dari kedua derajat keanggotaan tersebut.</p>
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
