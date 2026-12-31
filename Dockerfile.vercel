@@ -1,0 +1,24 @@
+# 1. Pasang dependensi PHP
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY . .
+RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+
+# 2. Bangun CSS dan JS (Vite)
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY --from=vendor /app .
+RUN npm install && npm run build
+
+# 3. Server aplikasi
+FROM php:8.4-apache
+RUN apt-get update && apt-get install -y libpq-dev \
+ && docker-php-ext-install pdo_pgsql && a2enmod rewrite
+WORKDIR /var/www/html
+COPY --from=vendor /app .
+COPY --from=assets /app/public/build ./public/build
+RUN sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
+ && sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
+ && chown -R www-data:www-data storage bootstrap/cache
+# Vercel menentukan port lewat PORT (bawaan 80)
+CMD ["sh", "-c", "P=${PORT:-80}; sed -i \"s/^Listen .*/Listen $P/\" /etc/apache2/ports.conf; sed -i \"s/:80>/:$P>/\" /etc/apache2/sites-available/000-default.conf; exec apache2-foreground"]
