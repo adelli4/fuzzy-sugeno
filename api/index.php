@@ -3,7 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
-require __DIR__.'/../vendor/autoload.php';
+require __DIR__.'/../public/index.php';
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
