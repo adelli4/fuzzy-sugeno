@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\RiwayatKeputusan;
 use App\Models\User;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class RiwayatControllerTest extends TestCase
@@ -38,6 +40,65 @@ class RiwayatControllerTest extends TestCase
             ->assertSee('Keluar dari akun')
             ->assertSee('Kembali ke atas')
             ->assertDontSee('Hapus');
+    }
+
+    public function test_history_summary_uses_one_aggregate_query_and_returns_the_same_totals(): void
+    {
+        $user = User::factory()->create();
+        $customerId = DB::table('pelanggan')->insertGetId([
+            'nama' => 'Pelanggan Ringkasan',
+            'total_belanja' => 100000,
+            'frekuensi' => 2,
+        ]);
+
+        DB::table('riwayat_keputusan')->insert([
+            [
+                'id_pelanggan' => $customerId,
+                'nilai_fuzzy' => 0.5,
+                'status_kelayakan' => 'LAYAK MENDAPATKAN PROMO',
+                'diskon' => 10,
+                'tanggal' => '2026-12-30 12:00:00',
+            ],
+            [
+                'id_pelanggan' => $customerId,
+                'nilai_fuzzy' => 0.25,
+                'status_kelayakan' => 'BELUM LAYAK PROMO',
+                'diskon' => 20,
+                'tanggal' => '2026-12-31 12:00:00',
+            ],
+        ]);
+
+        $aggregateQueries = [];
+        DB::listen(function (QueryExecuted $query) use (&$aggregateQueries): void {
+            if (str_contains(strtolower($query->sql), 'avg(')) {
+                $aggregateQueries[] = $query->sql;
+            }
+        });
+
+        $response = $this->actingAs($user)->get(route('riwayat.index'));
+
+        $response->assertOk()
+            ->assertViewHas('ringkasan', [
+                'total' => 2,
+                'layak' => 1,
+                'rata_diskon' => 15.0,
+            ]);
+        $this->assertCount(1, $aggregateQueries);
+        $this->assertStringContainsString('count(case when', strtolower($aggregateQueries[0]));
+    }
+
+    public function test_empty_history_summary_returns_zero_values(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('riwayat.index'))
+            ->assertOk()
+            ->assertViewHas('ringkasan', [
+                'total' => 0,
+                'layak' => 0,
+                'rata_diskon' => 0.0,
+            ]);
     }
 
     public function test_history_dates_are_displayed_in_indonesian_western_indonesia_time(): void
