@@ -42,10 +42,11 @@ class DecisionPagesTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Metode dan Aturan Promo')
-            ->assertSee('Promo tidak ditentukan dari')
+            ->assertSee('simulasi rekomendasi promo pada studi kasus toko online')
             ->assertSee('Fuzzy Sugeno orde nol')
             ->assertSee('Apa arti angka-angka ini?')
-            ->assertSee('total belanja berada di antara Rp')
+            ->assertSee('Fuzzy Sugeno dipilih karena nilai belanja')
+            ->assertSee('Belanja di antara Rp')
             ->assertSee('Lihat kurva pengelompokan')
             ->assertSee('Di grafik, 0 berarti tidak cocok, angka 1 berarti cocok sepenuhnya')
             ->assertSee('Kurva total belanja bulanan')
@@ -55,7 +56,8 @@ class DecisionPagesTest extends TestCase
             ->assertSee('Kekuatan aturan')
             ->assertSee('Pada metode Fuzzy Sugeno orde nol, setiap aturan memiliki nilai diskon tetap (z).')
             ->assertSee('role="img"', false)
-            ->assertSee('Ambang kelayakan promo');
+            ->assertSee('Ambang kelayakan promo')
+            ->assertSee('asumsi kebijakan pada simulasi ini, bukan nilai baku Fuzzy Sugeno');
     }
 
     public function test_calculation_result_and_history_explain_the_saved_decision(): void
