@@ -10,7 +10,7 @@
                 <span class="hero-title-line block">Bingung Menentukan</span>
                 <span class="hero-title-line block"><span class="promo-highlight bg-accent text-white">Promo</span> untuk Pelanggan?</span>
             </h1>
-            <p class="hero-panel__copy mt-5 text-sm font-semibold text-ink sm:text-base">Untuk toko online, masukkan total belanja dan frekuensi transaksi bulanan. Sistem Fuzzy Sugeno membantu menilai kelayakan promo, sementara nominal diskon tiap kategori Anda tentukan sendiri.</p>
+            <p class="hero-panel__copy mt-5 text-sm font-semibold text-ink sm:text-base">Proyek mini ini menyimulasikan studi kasus toko online. Metode inferensi fuzzy Sugeno mengolah total belanja dan frekuensi transaksi bulanan untuk merekomendasikan kelayakan serta kategori promo. Nilai diskon tiap kategori mengikuti aturan simulasi.</p>
         </div>
         <div class="hero-panel__discount flex flex-col justify-between border-[3px] border-ink bg-white p-5">
             <div>
@@ -19,8 +19,8 @@
             </div>
             <dl class="mt-5 border-t-[3px] border-ink text-xs font-semibold">
                 <div class="flex items-center justify-between gap-3 border-b-2 border-ink py-2">
-                    <dt class="text-slate-600">Digunakan untuk</dt>
-                    <dd class="text-right font-black">Menilai promo pelanggan</dd>
+                    <dt class="text-slate-600">Bentuk penerapan</dt>
+                    <dd class="text-right font-black">Simulasi Fuzzy Sugeno</dd>
                 </div>
                 <div class="grid grid-cols-2 divide-x-2 divide-ink pt-3">
                     <div class="pr-3">
