@@ -6,6 +6,7 @@ use App\Models\RiwayatKeputusan;
 use App\Services\FuzzyService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -36,14 +37,19 @@ class RiwayatController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        $ringkasan = DB::table('riwayat_keputusan')
+            ->selectRaw(
+                'count(*) as total, count(case when status_kelayakan = ? then 1 end) as layak, avg(diskon) as rata_diskon',
+                [FuzzyService::STATUS_LAYAK]
+            )
+            ->first();
+
         return view('riwayat.index', [
             'data' => $data,
             'ringkasan' => [
-                'total' => RiwayatKeputusan::query()->count(),
-                'layak' => RiwayatKeputusan::query()
-                    ->where('status_kelayakan', FuzzyService::STATUS_LAYAK)
-                    ->count(),
-                'rata_diskon' => (float) (RiwayatKeputusan::query()->avg('diskon') ?? 0),
+                'total' => (int) $ringkasan->total,
+                'layak' => (int) $ringkasan->layak,
+                'rata_diskon' => (float) ($ringkasan->rata_diskon ?? 0),
             ],
             'filter' => [
                 'cari' => $filter['cari'] ?? '',
