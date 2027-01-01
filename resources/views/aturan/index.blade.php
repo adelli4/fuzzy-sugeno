@@ -6,7 +6,7 @@
 @section('content')
     <div data-scroll-reveal class="mb-7 grid gap-5 border-[3px] border-ink bg-promo p-5 md:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-center" style="box-shadow: 8px 8px 0 #171717;">
         <h1 class="text-4xl font-black tracking-[-0.055em] sm:text-5xl">Metode dan Aturan Promo</h1>
-        <p class="border-l-[3px] border-ink pl-4 text-sm font-semibold leading-7 text-ink sm:text-base">Promo tidak ditentukan dari <strong>total belanja</strong> saja. <strong>Jumlah transaksi bulanan</strong> juga diperhitungkan. PromoPas memakai <strong>Fuzzy Sugeno orde nol</strong> untuk menghasilkan rekomendasi diskon.</p>
+        <p class="border-l-[3px] border-ink pl-4 text-sm font-semibold leading-7 text-ink sm:text-base">Halaman ini menjelaskan simulasi rekomendasi promo pada studi kasus toko online. Metode inferensi <strong>Fuzzy Sugeno orde nol</strong> mengolah total belanja dan jumlah transaksi bulanan melalui aturan IF-THEN untuk menghasilkan rekomendasi diskon.</p>
     </div>
 
     <section data-scroll-reveal class="surface-card--accent overflow-hidden" aria-labelledby="alur-heading">
@@ -41,7 +41,7 @@
     <section data-scroll-reveal class="surface-card mt-6 p-5 sm:p-7" aria-labelledby="parameter-heading">
         <div class="max-w-none">
             <h2 id="parameter-heading" class="text-2xl font-semibold tracking-[-0.045em]">Apa arti angka-angka ini?</h2>
-            <p class="mt-1 text-sm leading-6 text-slate-600">Kalau total belanja berada di antara Rp{{ number_format((float) $pengaturan->belanja_min, 0, ',', '.') }} dan Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, sistem mempertimbangkan Sedikit dan Sedang sekaligus. Makin dekat ke Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, penilaiannya makin mengarah ke Sedang. Transaksi juga begitu: dari Jarang ke Cukup, lalu Sering.</p>
+            <p class="mt-1 text-sm leading-6 text-slate-600">Fuzzy Sugeno dipilih karena nilai belanja dan frekuensi transaksi dapat berada di antara kategori yang berdekatan. Belanja di antara Rp{{ number_format((float) $pengaturan->belanja_min, 0, ',', '.') }} dan Rp{{ number_format((float) $pengaturan->belanja_mid, 0, ',', '.') }}, misalnya, dapat memiliki derajat keanggotaan sebagai Sedikit dan Sedang sekaligus. Dengan begitu, perubahan input dinilai bertahap, bukan langsung berpindah kategori pada satu batas tegas. Frekuensi transaksi mengikuti prinsip yang sama.</p>
         </div>
         <div class="mt-6 grid gap-7 lg:grid-cols-2 lg:gap-0">
             <article class="min-w-0 border-t border-line pt-5 first:border-t-0 first:pt-0 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0 lg:first:border-l-0 lg:first:pl-0">
@@ -83,7 +83,7 @@
                 ])
             </div>
         </details>
-        <p class="mt-4 border-t border-line pt-3 text-sm leading-6 text-slate-700">Ambang kelayakan promo: rekomendasi diskon minimal <strong>{{ number_format(\App\Services\FuzzyService::AMBANG_DISKON, 0, ',', '.') }}%</strong>.</p>
+        <p class="mt-4 border-t border-line pt-3 text-sm leading-6 text-slate-700">Ambang kelayakan promo <strong>{{ number_format(\App\Services\FuzzyService::AMBANG_DISKON, 0, ',', '.') }}%</strong> adalah asumsi kebijakan pada simulasi ini, bukan nilai baku Fuzzy Sugeno. Rekomendasi sebesar atau di atas ambang ditandai layak; di bawahnya belum layak. Untuk penerapan nyata, ambang perlu disesuaikan dengan margin, anggaran promo, dan evaluasi kampanye. Ambang ini menentukan status kelayakan, sedangkan tabel aturan menentukan besaran rekomendasi diskon.</p>
     </section>
 
     <section data-scroll-reveal class="surface-card mt-6 p-5 sm:p-7" aria-labelledby="aturan-heading">
